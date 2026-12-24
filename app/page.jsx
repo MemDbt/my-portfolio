@@ -6,18 +6,18 @@ import WorkTabs from '../components/WorkTabs';
 import Video from '../components/Video';
 import { site } from '../lib/site';
 
-const { animations, rigging, videoEditing, jobs, tools } = site;
+const { animations, rigging, moreTabs, videoEditing, jobs, tools } = site;
 
 // The first clip is large; the next two stack beside it, and any others
 // follow in rows of three.
 const ClipGrid = ({ clips }) => (
   <>
     <div className="grid gap-x-7 gap-y-9 md:grid-cols-[7fr_3fr]">
-      {clips.slice(0, 3).map((c, i) => <Clip key={c.title} {...c} className={i === 0 ? 'md:row-span-2' : ''} />)}
+      {clips.slice(0, 3).map((c, i) => <Clip key={i} {...c} className={i === 0 ? 'md:row-span-2' : ''} />)}
     </div>
     {clips.length > 3 && (
       <div className="mt-9 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-        {clips.slice(3).map((c) => <Clip key={c.title} {...c} />)}
+        {clips.slice(3).map((c, i) => <Clip key={i} {...c} />)}
       </div>
     )}
   </>
@@ -51,6 +51,7 @@ export default function Home() {
             { id: 'animation', label: 'Animation', content: <ClipGrid clips={animations} />, show: animations.length },
             { id: 'rigging', label: 'Rigging', content: <ClipGrid clips={rigging} />, show: rigging.length },
             { id: 'video', label: 'Video editing', content: <Editing />, show: videoEditing.videos.length },
+            ...moreTabs.map((t, i) => ({ id: `more-${i + 1}`, label: t.title, hero: t.hero || 'animation', content: <ClipGrid clips={t.clips} />, show: t.clips.length })),
           ].filter((t) => t.show)} />
         </section>
         <section id="experience" className="band bg-ink py-10 text-white lg:py-12">

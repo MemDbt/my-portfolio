@@ -19,6 +19,13 @@ You don't need to code. You fill in a form, press save, and the site updates its
 
 The first clip in the list is shown biggest, so put your best one first.
 
+## Add a new tab
+
+1. In **My portfolio**, open **More tabs** and add an item.
+2. Type the **Tab name**, and pick what the top of the page shows while the tab is open.
+3. Under **Clips**, add at least one clip, the same way as an animation clip. A tab with no clips stays hidden.
+4. Press save. To remove a tab, delete its item and save.
+
 ## Change something else
 
 - **Rigging clips:** works the same way as animation clips. Remove every entry to hide the tab.

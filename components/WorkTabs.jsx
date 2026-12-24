@@ -3,8 +3,9 @@ import { useRef, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { useHeroView } from './HeroView';
 
-// `tabs` is a list of { id, label, content }. The first one opens by default.
-// Opening a tab also switches the hero to the look with the same id.
+// `tabs` is a list of { id, label, content, hero }. The first one opens by default.
+// Opening a tab also switches the hero to the look named in `hero`, or to the
+// look with the same id when there is no `hero`.
 // Only the open tab is on the page, so switching also stops a playing video.
 export default function WorkTabs({ tabs }) {
   const [open, setOpen] = useState(0);
@@ -13,7 +14,7 @@ export default function WorkTabs({ tabs }) {
   const [, setView] = useHeroView();
 
   const show = (i) => {
-    setView(tabs[i].id);
+    setView(tabs[i].hero || tabs[i].id);
     if (i !== open) { setFrom(open); setOpen(i); }
   };
 
@@ -33,7 +34,7 @@ export default function WorkTabs({ tabs }) {
   const current = tabs[open];
   return (
     <MotionConfig reducedMotion="user" transition={{ type: 'spring', duration: 0.45, bounce: 0.15 }}>
-      <div className="mb-8 flex gap-x-4 sm:gap-x-10" role="tablist" aria-label="Type of work" onKeyDown={onKeyDown}>
+      <div className="mb-8 flex flex-wrap gap-x-4 sm:gap-x-10" role="tablist" aria-label="Type of work" onKeyDown={onKeyDown}>
         {tabs.map((t, i) => (
           <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-controls="work-panel"
             aria-selected={i === open} tabIndex={i === open ? 0 : -1}

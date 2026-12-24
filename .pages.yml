@@ -80,6 +80,52 @@ content:
             fields:
               - { name: title, label: Title, type: string, required: true }
               - { name: youtube, label: YouTube link, type: string, required: true, pattern: { regex: '^$|^https?://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|embed/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/].*)?$', message: Paste the full link to one YouTube video } }
+      - name: moreTabs
+        label: More tabs
+        description: "Add your own tabs next to Animation, Rigging and Video editing. A tab shows on the site once it has at least one clip."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Tab name
+            description: "Keep it to one or two words, like Emotes."
+            type: string
+            required: true
+          - name: hero
+            label: Top of the page
+            description: "What the top of the page shows while this tab is open."
+            type: select
+            default: animation
+            options:
+              values:
+                - { value: animation, label: Sword-fighter }
+                - { value: rigging, label: Rig view }
+                - { value: video, label: Editing screen }
+          - name: clips
+            label: Clips
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+                - { name: title, label: Title, type: string, required: true }
+                - { name: note, label: Short description, type: string }
+                - name: file
+                  label: Video file
+                  description: "Best for short clips without sound: an .mp4 under 25 MB. It loops by itself on the page."
+                  type: file
+                  options: { media: clips }
+                - name: youtube
+                  label: YouTube link
+                  description: "For longer clips or clips with sound. Upload to YouTube as Public or Unlisted, then paste the link. If there is also a video file, the file is shown. Leave both empty to show \"Clip coming soon\"."
+                  type: string
+                  pattern:
+                    regex: '^$|^https?://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|embed/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/].*)?$'
+                    message: Paste the full link to one YouTube video
       - name: jobs
         label: Experience
         type: object
