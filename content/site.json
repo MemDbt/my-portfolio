@@ -46,7 +46,12 @@
   "moreTabs": [
     {
       "title": "gg",
-      "hero": "animation"
+      "hero": "rigging",
+      "clips": [
+        {
+          "title": "ed"
+        }
+      ]
     }
   ],
   "jobs": [
