@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* Bright yellow, red and blue, as in Roblox's classic bricks. */
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-sun: #f5cd30;
+  --color-brick: #c4281c;
+  --color-sea: #0d69ac;
+  --color-ink: #141b3d;
+  /* The rig view borrows Blender's grays and its blue playhead. */
+  --color-viewport: #3d3d3d;
+  --color-panel: #1f1f1f;
+  --color-playhead: #4772b3;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: light; }
+  body { overflow-x: clip; }
+  a { text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* Page margins: 1200px of content at most, 20px at the sides on a phone. */
+@utility band { padding-inline: max(20px, 5vw, calc((100vw - 1200px) / 2)); }
+
+/* The lettering used for headings. */
+@utility display { font-weight: 850; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
+
+/* The timeline's playhead. Browsers need the thumb styled separately. */
+@utility scrubber {
+  appearance: none; background: none; cursor: ew-resize;
+  &::-webkit-slider-thumb { appearance: none; width: 22px; height: 36px; border-radius: 4px; background: var(--thumb, var(--color-brick)); border: 3px solid #fff; }
+  &::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 36px; border-radius: 4px; background: var(--thumb, var(--color-brick)); border: 3px solid #fff; }
+}

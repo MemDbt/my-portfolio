@@ -1,0 +1,118 @@
+# The editing form at https://app.pagescms.org. Each save commits
+# content/site.json, and the deploy workflow then updates the site.
+media:
+  - name: clips
+    label: Video files
+    input: public/clips
+    output: /clips
+    extensions: [mp4, webm]
+    rename: safe
+    maxsize: 25MB
+
+content:
+  - name: site
+    label: My portfolio
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: animations
+        label: Animation clips
+        description: "Shown in the Animation tab. The first clip is the biggest, so put your best one first."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: note, label: Short description, type: string }
+          - name: file
+            label: Video file
+            description: "Best for short clips without sound: an .mp4 under 25 MB. It loops by itself on the page."
+            type: file
+            options: { media: clips }
+          - name: youtube
+            label: YouTube link
+            description: "For longer clips or clips with sound. Upload to YouTube as Public or Unlisted, then paste the link. If there is also a video file, the file is shown. Leave both empty to show \"Clip coming soon\"."
+            type: string
+            pattern:
+              regex: '^$|^https?://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|embed/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/].*)?$'
+              message: Paste the full link to one YouTube video
+      - name: rigging
+        label: Rigging clips
+        description: "Shown in the Rigging tab: rig breakdowns, controls, skinning tests. Remove every entry to hide the tab."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: note, label: Short description, type: string }
+          - name: file
+            label: Video file
+            description: "Best for short clips without sound: an .mp4 under 25 MB. It loops by itself on the page."
+            type: file
+            options: { media: clips }
+          - name: youtube
+            label: YouTube link
+            description: "For longer clips or clips with sound. Upload to YouTube as Public or Unlisted, then paste the link. If there is also a video file, the file is shown. Leave both empty to show \"Clip coming soon\"."
+            type: string
+            pattern:
+              regex: '^$|^https?://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|embed/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/].*)?$'
+              message: Paste the full link to one YouTube video
+      - name: videoEditing
+        label: Video editing
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: note, label: Short description, type: string }
+          - { name: channel, label: Channel link, type: string }
+          - name: videos
+            label: Videos
+            description: "Vertical videos (YouTube Shorts) look best here."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: youtube, label: YouTube link, type: string, required: true, pattern: { regex: '^$|^https?://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|embed/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/].*)?$', message: Paste the full link to one YouTube video } }
+      - name: jobs
+        label: Experience
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{role}, {company}"
+        fields:
+          - { name: role, label: Role, type: string, required: true }
+          - { name: company, label: Studio or client, type: string, required: true }
+          - name: start
+            label: Start month
+            description: "Year, dash, month. June 2022 is 2022-06."
+            type: string
+            required: true
+            pattern: { regex: '^20\d\d-(0[1-9]|1[0-2])$', message: "Write it like 2022-06" }
+          - name: end
+            label: End month
+            description: "Leave empty if you still work there."
+            type: string
+            pattern: { regex: '^$|^20\d\d-(0[1-9]|1[0-2])$', message: "Write it like 2023-09, or leave it empty" }
+          - { name: did, label: What you did, type: string, list: true }
+      - name: tools
+        label: Tools
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: list, label: Tools, type: string, required: true }
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: intro, label: Intro line, type: text, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: linkedin, label: LinkedIn link, type: string }

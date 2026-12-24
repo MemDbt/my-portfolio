@@ -1,0 +1,98 @@
+{
+  "name": "Darius Thompson",
+  "intro": "3D animator in Los Angeles. Combat, cutscene, and emote animation for games since 2022.",
+  "email": "dthompson4607@gmail.com",
+  "linkedin": "https://linkedin.com/in/darius-thompson-9a2a3643b",
+  "animations": [
+    {
+      "title": "Combat",
+      "note": "Weapon moves, animated in Blender",
+      "file": "/clips/combat.mp4",
+      "youtube": ""
+    },
+    {
+      "title": "Cutscenes",
+      "note": "Character and scene animation",
+      "youtube": ""
+    },
+    {
+      "title": "Emotes",
+      "note": "Made for the Ghost Shottas (GSS) emotes group",
+      "youtube": ""
+    }
+  ],
+  "rigging": [
+    {
+      "title": "Rig breakdown",
+      "note": "Character rig and controls",
+      "file": "",
+      "youtube": ""
+    }
+  ],
+  "videoEditing": {
+    "title": "Videos for GSS Clothing",
+    "note": "Roblox outfit showcases, made as YouTube Shorts.",
+    "channel": "https://www.youtube.com/@gssclothing/shorts",
+    "videos": [
+      {
+        "title": "GSS Clothing Short 1",
+        "youtube": "https://www.youtube.com/shorts/W2RmYyHhxEs"
+      },
+      {
+        "title": "GSS Clothing Short 2",
+        "youtube": "https://www.youtube.com/shorts/6S1_G5KJ7jE"
+      },
+      {
+        "title": "GSS Clothing Short 3",
+        "youtube": "https://www.youtube.com/shorts/wU91-6rQ5yY"
+      },
+      {
+        "title": "GSS Clothing Short 4",
+        "youtube": "https://www.youtube.com/shorts/wdzM82g580w"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "role": "Lead Animator",
+      "company": "Sleepless by Stinto (Roblox)",
+      "start": "2025-11",
+      "end": "2026-03",
+      "did": [
+        "Animated cutscenes, combat moves, emotes, and objects"
+      ]
+    },
+    {
+      "role": "Lead Animator",
+      "company": "Bandit Studios (Roblox)",
+      "start": "2022-06",
+      "end": "2023-09",
+      "did": [
+        "Reviewed other animators’ work and fixed key mistakes",
+        "Mentored animators through feedback on their animations"
+      ]
+    },
+    {
+      "role": "3D Animator",
+      "company": "Freelance, Roblox",
+      "start": "2022-03",
+      "end": "",
+      "did": [
+        "Made emotes for the Ghost Shottas (GSS) emotes group",
+        "Edited video for the main Ghost Shottas group",
+        "Creates 3D animation for games and digital projects",
+        "Works with creators and developers to turn concepts into finished animation"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "title": "Animation",
+      "list": "Roblox Studio, Blender, 3D animation, 3D modeling, animation design"
+    },
+    {
+      "title": "Video editing, about 5 years",
+      "list": "After Effects, Premiere Pro, Photoshop"
+    }
+  ]
+}
