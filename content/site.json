@@ -1,32 +1,28 @@
 {
-  "name": "Darius Thompson",
-  "intro": "3D animator in Los Angeles. Combat, cutscene, and emote animation for games since 2022.",
-  "email": "dthompson4607@gmail.com",
-  "linkedin": "https://linkedin.com/in/darius-thompson-9a2a3643b",
   "animations": [
     {
       "title": "Combat",
       "note": "Weapon moves, animated in Blender",
-      "file": "/clips/combat.mp4",
-      "youtube": ""
+      "file": "/clips/combat.mp4"
     },
     {
       "title": "Cutscenes",
-      "note": "Character and scene animation",
-      "youtube": ""
+      "note": "Character and scene animation"
     },
     {
       "title": "Emotes",
-      "note": "Made for the Ghost Shottas (GSS) emotes group",
-      "youtube": ""
+      "note": "Made for the Ghost Shottas (GSS) emotes group"
+    },
+    {
+      "title": "walk",
+      "note": "a walk",
+      "file": "/clips/walk.mp4"
     }
   ],
   "rigging": [
     {
       "title": "Rig breakdown",
-      "note": "Character rig and controls",
-      "file": "",
-      "youtube": ""
+      "note": "Character rig and controls"
     }
   ],
   "videoEditing": {
@@ -76,7 +72,6 @@
       "role": "3D Animator",
       "company": "Freelance, Roblox",
       "start": "2022-03",
-      "end": "",
       "did": [
         "Made emotes for the Ghost Shottas (GSS) emotes group",
         "Edited video for the main Ghost Shottas group",
@@ -94,5 +89,9 @@
       "title": "Video editing, about 5 years",
       "list": "After Effects, Premiere Pro, Photoshop"
     }
-  ]
+  ],
+  "name": "Darius Thompson",
+  "intro": "3D animator in Los Angeles. Combat, cutscene, and emote animation for games since 2022.",
+  "email": "dthompson4607@gmail.com",
+  "linkedin": "https://linkedin.com/in/darius-thompson-9a2a3643b"
 }
