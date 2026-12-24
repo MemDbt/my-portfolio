@@ -8,8 +8,8 @@
 // sword's angle (0 up, 90 forward). The motion comes to rest at a `hold` key.
 export const ISO_KEYS = [
   { f: 0,  hold: 1, hx: 200, hy: 87, fx: 232, fy: 0,  bx: 168, by: 0,  lean: 4,   ax: 40, ay: -34, sword: 38 },
-  { f: 12, hold: 1, hx: 180, hy: 81, fx: 226, fy: 0,  bx: 148, by: 0,  lean: -12, ax: 10, ay: 56,  sword: -58 },
-  { f: 17,          hx: 228, hy: 82, fx: 296, fy: 22, bx: 176, by: 4,  lean: 8,   ax: 36, ay: 50,  sword: -14 },
+  { f: 12, hold: 1, hx: 180, hy: 81, fx: 226, fy: 0,  bx: 148, by: 0,  lean: -12, ax: 44, ay: 58,  sword: -58 },
+  { f: 17,          hx: 228, hy: 82, fx: 296, fy: 22, bx: 176, by: 4,  lean: 8,   ax: 52, ay: 46,  sword: -14 },
   { f: 21,          hx: 316, hy: 68, fx: 368, fy: 0,  bx: 256, by: 0,  lean: 24,  ax: 66, ay: -14, sword: 92 },
   { f: 27, hold: 1, hx: 322, hy: 63, fx: 368, fy: 0,  bx: 258, by: 0,  lean: 32,  ax: 54, ay: -46, sword: 112 },
   { f: 34,          hx: 326, hy: 76, fx: 360, fy: 10, bx: 282, by: 8,  lean: 16,  ax: 46, ay: -44, sword: 74 },
@@ -24,7 +24,7 @@ const CHANNELS = Object.keys(ISO_KEYS[0]).filter((k) => k !== 'f' && k !== 'hold
 // Smooth curves through the keys, as in an animation editor.
 export function isoPoseAt(frame) {
   const K = ISO_KEYS;
-  const i = Math.min(Math.max(K.findIndex((k) => k.f > frame), 1), K.length - 1);
+  const next = K.findIndex((k) => k.f > frame), i = next < 1 ? K.length - 1 : next;
   const a = K[i - 1], b = K[i], span = b.f - a.f, t = Math.min((frame - a.f) / span, 1);
   const slope = (n, c) => (K[n].hold ? 0 : (K[n + 1][c] - K[n - 1][c]) / (K[n + 1].f - K[n - 1].f));
   const p = {};
@@ -67,7 +67,11 @@ function skeleton(p) {
   const blade = [Math.sin(a), Math.cos(a), 0];
   const arm = (side, target) => {
     const shoulder = add(chest, [0, 0, SHOULDER_Z * side]);
-    const [elbow, hand] = solve(shoulder, target, UPPER, FORE, [-0.6, -1, side * 0.8]);
+    // The elbow's pole turns with the arm: behind it when the hand is low, below
+    // it when the hand is forward and in front when it is overhead. A fixed pole
+    // would make the elbow flip as the hand swings past it.
+    const [x, y] = unit([target[0] - shoulder[0], target[1] - shoulder[1]]);
+    const [elbow, hand] = solve(shoulder, target, UPPER, FORE, [y, -x, side * 0.6]);
     return { shoulder, elbow, hand };
   };
   const leg = (side, x, y) => {

@@ -1,19 +1,19 @@
 'use client';
 import { useRef, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import { useRigMode } from './RigMode';
+import { useHeroView } from './HeroView';
 
 // `tabs` is a list of { id, label, content }. The first one opens by default.
-// Opening the Rigging tab also switches the hero to its rig view.
+// Opening a tab also switches the hero to the look with the same id.
 // Only the open tab is on the page, so switching also stops a playing video.
 export default function WorkTabs({ tabs }) {
   const [open, setOpen] = useState(0);
   const [from, setFrom] = useState(null); // the tab we came from; null until the first switch
   const buttons = useRef([]);
-  const [, setRig] = useRigMode();
+  const [, setView] = useHeroView();
 
   const show = (i) => {
-    setRig(tabs[i].id === 'rigging');
+    setView(tabs[i].id);
     if (i !== open) { setFrom(open); setOpen(i); }
   };
 

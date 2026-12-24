@@ -1,5 +1,5 @@
 import Hero from '../components/Hero';
-import RigModeProvider from '../components/RigMode';
+import HeroViewProvider from '../components/HeroView';
 import Clip from '../components/Clip';
 import Career from '../components/Career';
 import WorkTabs from '../components/WorkTabs';
@@ -42,7 +42,7 @@ const Editing = () => (
 
 export default function Home() {
   return (
-    <RigModeProvider>
+    <HeroViewProvider>
       <Hero name={site.name} intro={site.intro} email={site.email} />
       <main>
         <section id="work" className="band py-14 lg:py-20">
@@ -69,6 +69,6 @@ export default function Home() {
         <p className="text-[clamp(18px,2.6vw,28px)] font-bold"><a className="inline-block py-1 wrap-anywhere underline" href={`mailto:${site.email}`}>{site.email}</a></p>
         {site.linkedin && <p className="font-semibold"><a className="inline-block py-2 underline" href={site.linkedin}>LinkedIn</a></p>}
       </footer>
-    </RigModeProvider>
+    </HeroViewProvider>
   );
 }

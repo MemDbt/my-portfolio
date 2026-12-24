@@ -11,6 +11,9 @@
   --color-viewport: #3d3d3d;
   --color-panel: #1f1f1f;
   --color-playhead: #4772b3;
+  /* The video editing view: dark violet, like an editing program. */
+  --color-edit: #2a2542;
+  --color-edit-panel: #17132a;
 }
 
 @layer base {
