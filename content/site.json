@@ -43,6 +43,12 @@
       }
     ]
   },
+  "moreTabs": [
+    {
+      "title": "gg",
+      "hero": "animation"
+    }
+  ],
   "jobs": [
     {
       "role": "Lead Animator",
